@@ -9,7 +9,7 @@
 	
 	
 	<link rel="stylesheet" href="/css/style.css">
-	<link rel="stylesheet" href="/css/custom.css?rnd=1777759614">
+	<link rel="stylesheet" href="/css/custom.css?rnd=1797698437">
 	
     <script>
     MathJax = {
@@ -172,8 +172,8 @@ let&rsquo;s fully define the language.
 </p>
 $$
 \begin{align*}
-    t &:= x \mid t_1 \, t_2 \mid (\lambda x:\tau. t) \mid \textbf{S}(t) \mid \textbf{0} \mid \textbf{ifz}(t_1,t_2,t_3) \\
-    \tau &:= \texttt{nat} \mid \tau_1 \rightarrow \tau_2
+    t &amp;:= x \mid t_1 \, t_2 \mid (\lambda x:\tau. t) \mid \textbf{S}(t) \mid \textbf{0} \mid \textbf{ifz}(t_1,t_2,t_3) \\
+    \tau &amp;:= \texttt{nat} \mid \tau_1 \rightarrow \tau_2
 \end{align*}
 $$<p>
 Okay I lied when I said &ldquo;fully&rdquo; because I&rsquo;m not actually going to give the
@@ -186,12 +186,12 @@ contexts, we have $[\![x_1:\tau_1,\dots,x_n:\tau_n]\!] =
 </p>
 $$
 \begin{align*}
-[\![t_1 \, t_2]\!] &= [\![t_1]\!] ([\![t_2]\!]) \\
-[\![\textbf{0}]\!] &= 0 \\
-[\![\textbf{S}(t)]\!] &= [\![t]\!] + 1 \\
-[\![\textbf{ifz}(t_1,t_2,t_3)]\!] &= \begin{cases}
-    [\![t_2]\!] & \text{if }[\![t_1]\!] = 0 \\
-    [\![t_3]\!] & \text{otherwise}
+[\![t_1 \, t_2]\!] &amp;= [\![t_1]\!] ([\![t_2]\!]) \\
+[\![\textbf{0}]\!] &amp;= 0 \\
+[\![\textbf{S}(t)]\!] &amp;= [\![t]\!] + 1 \\
+[\![\textbf{ifz}(t_1,t_2,t_3)]\!] &amp;= \begin{cases}
+    [\![t_2]\!] &amp; \text{if }[\![t_1]\!] = 0 \\
+    [\![t_3]\!] &amp; \text{otherwise}
 \end{cases}
 \end{align*}
 $$<p>
@@ -225,6 +225,8 @@ post.</p>
 		<div>
 			<ul>
 				
+				<li><a href="/posts/2026-12-18-hott/">Homotopy Type Theory</a></li>
+				
 				<li><a href="/posts/2026-04-25-adjoint/">Products, Exponentials, and Adjoint Functors</a></li>
 				
 				<li><a href="/posts/2026-04-08-equality/">Equality in Type Theory</a></li>
@@ -232,8 +234,6 @@ post.</p>
 				<li><a href="/posts/2026-03-08-cbpv/">Why is it called Call-By-Push-Value?</a></li>
 				
 				<li><a href="/posts/2025-07-26-semantics/">Semantics</a></li>
-				
-				<li><a href="/posts/type-theory/">What even is type theory?</a></li>
 				
 			</ul>
 		</div>

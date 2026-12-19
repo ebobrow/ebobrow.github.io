@@ -1,33 +1,45 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Type Theory on Elliot&#39;s Blog</title>
-    <link>http://localhost:1313/tags/type-theory/</link>
-    <description>Recent content in Type Theory on Elliot&#39;s Blog</description>
-    <generator>Hugo</generator>
-    <language>en-us</language>
-    <lastBuildDate>Sat, 25 Apr 2026 12:40:59 -0700</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/type-theory/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Products, Exponentials, and Adjoint Functors</title>
-      <link>http://localhost:1313/posts/2026-04-25-adjoint/</link>
-      <pubDate>Sat, 25 Apr 2026 12:40:59 -0700</pubDate>
-      <guid>http://localhost:1313/posts/2026-04-25-adjoint/</guid>
-      <description>&lt;p&gt;In category theory, you often think something is a certain type of thing but&#xA;actually it turns out to also be a different type of thing. In a first&#xA;introduction, it appears that functors are somehow one level higher than&#xA;morphisms, because functors map morphisms to morphisms. Similarly, natural&#xA;transformations should be one level higher than functors because they map&#xA;functors to functors. This is true if you want to be closed-minded and sad. But&#xA;it ignores a beautiful thing about category theory: it is so abstract and&#xA;general that it can do category theory about itself.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Equality in Type Theory</title>
-      <link>http://localhost:1313/posts/2026-04-08-equality/</link>
-      <pubDate>Wed, 08 Apr 2026 09:54:44 -0700</pubDate>
-      <guid>http://localhost:1313/posts/2026-04-08-equality/</guid>
-      <description>&lt;p&gt;As math gets more advanced, the things you prove get dumber and dumber. In&#xA;Calculus, you prove really cool things like &amp;ldquo;This sum of infinitely many real&#xA;numbers equals a finite number!&amp;rdquo; Then you take Analysis where you have to&#xA;explain &amp;ldquo;What is infinity?&amp;rdquo; and &amp;ldquo;What is a real number?&amp;rdquo; and &amp;ldquo;What is equals?&amp;rdquo;&lt;/p&gt;&#xA;&lt;p&gt;The answer to the last question, as it turns out, is, &amp;ldquo;Nobody knows.&amp;rdquo;&lt;/p&gt;&#xA;&lt;h2 id=&#34;word-to-the-wise&#34;&gt;Word to the Wise&lt;/h2&gt;&#xA;&lt;p&gt;The secret to PL theory is that we take a collection of very common symbols,&#xA;strip them of their meaning entirely, and then build it back from the ground up.&#xA;For the rest of this post, to protect your sanity, kindly forget everything you&#xA;think you know about $\equiv$ and $=$. We may as well use 🐒 and 🪕.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>What even is type theory?</title>
-      <link>http://localhost:1313/posts/type-theory/</link>
-      <pubDate>Fri, 23 May 2025 19:08:38 -0700</pubDate>
-      <guid>http://localhost:1313/posts/type-theory/</guid>
-      <description>&lt;p&gt;The problem with being self-taught in PLs is that I sort of learned everything&#xA;at the same time, which means I did not get a good sense of what things fall in&#xA;what categories. In this post I seek to determine, once and for all, what is&#xA;type theory and what is not. To do that, we&amp;rsquo;re going to back it way up and start&#xA;at the very beginning.&lt;/p&gt;&#xA;&lt;h2 id=&#34;logic&#34;&gt;Logic&lt;/h2&gt;&#xA;&lt;p&gt;It&amp;rsquo;s easier to begin to answer this question with what is not type theory.&#xA;In other words, some of the things that I know about typing systems are just&#xA;true of logic in general.&lt;/p&gt;</description>
-    </item>
-  </channel>
+	<channel>
+		<title>Type Theory on Elliot&#39;s Blog</title>
+		<link>http://localhost:1313/tags/type-theory/</link>
+		<description>Recent content in Type Theory on Elliot&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 18 Dec 2026 09:07:51 -0800</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/type-theory/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Homotopy Type Theory</title>
+				<link>http://localhost:1313/posts/2026-12-18-hott/</link>
+				<pubDate>Fri, 18 Dec 2026 09:07:51 -0800</pubDate>
+				<guid>http://localhost:1313/posts/2026-12-18-hott/</guid>
+				<description>An introduction to Homotopy Type Theory, adapted from my topology final project.</description>
+			</item>
+			<item>
+				<title>Products, Exponentials, and Adjoint Functors</title>
+				<link>http://localhost:1313/posts/2026-04-25-adjoint/</link>
+				<pubDate>Sat, 25 Apr 2026 12:40:59 -0700</pubDate>
+				<guid>http://localhost:1313/posts/2026-04-25-adjoint/</guid>
+				<description>&lt;p&gt;In category theory, you often think something is a certain type of thing but&#xA;actually it turns out to also be a different type of thing. In a first&#xA;introduction, it appears that functors are somehow one level higher than&#xA;morphisms, because functors map morphisms to morphisms. Similarly, natural&#xA;transformations should be one level higher than functors because they map&#xA;functors to functors. This is true if you want to be closed-minded and sad. But&#xA;it ignores a beautiful thing about category theory: it is so abstract and&#xA;general that it can do category theory about itself.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Equality in Type Theory</title>
+				<link>http://localhost:1313/posts/2026-04-08-equality/</link>
+				<pubDate>Wed, 08 Apr 2026 09:54:44 -0700</pubDate>
+				<guid>http://localhost:1313/posts/2026-04-08-equality/</guid>
+				<description>&lt;p&gt;As math gets more advanced, the things you prove get dumber and dumber. In&#xA;Calculus, you prove really cool things like &amp;ldquo;This sum of infinitely many real&#xA;numbers equals a finite number!&amp;rdquo; Then you take Analysis where you have to&#xA;explain &amp;ldquo;What is infinity?&amp;rdquo; and &amp;ldquo;What is a real number?&amp;rdquo; and &amp;ldquo;What is equals?&amp;rdquo;&lt;/p&gt;&#xA;&lt;p&gt;The answer to the last question, as it turns out, is, &amp;ldquo;Nobody knows.&amp;rdquo;&lt;/p&gt;&#xA;&lt;h2 id=&#34;word-to-the-wise&#34;&gt;Word to the Wise&lt;/h2&gt;&#xA;&lt;p&gt;The secret to PL theory is that we take a collection of very common symbols,&#xA;strip them of their meaning entirely, and then build it back from the ground up.&#xA;For the rest of this post, to protect your sanity, kindly forget everything you&#xA;think you know about $\equiv$ and $=$. We may as well use 🐒 and 🪕.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>What even is type theory?</title>
+				<link>http://localhost:1313/posts/type-theory/</link>
+				<pubDate>Fri, 23 May 2025 19:08:38 -0700</pubDate>
+				<guid>http://localhost:1313/posts/type-theory/</guid>
+				<description>&lt;p&gt;The problem with being self-taught in PLs is that I sort of learned everything&#xA;at the same time, which means I did not get a good sense of what things fall in&#xA;what categories. In this post I seek to determine, once and for all, what is&#xA;type theory and what is not. To do that, we&amp;rsquo;re going to back it way up and start&#xA;at the very beginning.&lt;/p&gt;&#xA;&lt;h2 id=&#34;logic&#34;&gt;Logic&lt;/h2&gt;&#xA;&lt;p&gt;It&amp;rsquo;s easier to begin to answer this question with what is not type theory.&#xA;In other words, some of the things that I know about typing systems are just&#xA;true of logic in general.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

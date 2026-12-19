@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<style type=text/css>body{font-family:monospace;}</style>
+	<title>Homotopy Type Theory</title>
+	
+	
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css?rnd=1797699567">
+	
+    <script>
+    MathJax = {
+        tex: {
+            displayMath: [['\\[', '\\]'], ['$$', '$$']],  
+            inlineMath: [['\\(', '\\)'], ['$', '$']],     
+
+            
+        },
+        loader:{
+            load: ['ui/safe']
+        },
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+</head>
+<body>
+	<header>
+	===================<br>
+	== <a href="http://localhost:1313/">Elliot&#39;s Blog</a> ==<br>
+	===================
+	<div style="float: right;">&#34;Oh good, another blog by a theoretical CS student!&#34; - No one</div><br>
+	<p>
+	<nav>
+			<a href="/"><b>Home</b></a>.
+			
+			
+			<a href="/about/"><b>About</b></a>.
+			
+			<a href="/posts/"><b>Posts</b></a>.
+			
+			<a href="/tags/"><b>Tags</b></a>.
+			
+	</nav>
+	</p>
+	
+</header>
+
+	
+	<main>
+		<article>
+			<h1>Homotopy Type Theory</h1>
+			<b><time>18.12.2026</time></b>
+		       
+		           <a href="/tags/type-theory">Type Theory</a>
+        	       
+		           <a href="/tags/category-theory">Category Theory</a>
+        	       
+
+           
+           
+           </div>
+
+			<div>
+                
+                
+                <h1 id="type-theory">Type Theory</h1>
+<p>Type theory was developed as an alternative to set theory to form a foundation
+for mathematics. Set theory is vulnerable to paradoxes such as Russel&rsquo;s paradox,
+which constructs the set of all sets which do not contain themselves. The
+paradox is whether the set contains itself &ndash; either answer is impossible.
+Informally speaking, it can be avoided if the set of sets is a different
+&ldquo;type&rdquo; of thing than the sets it contains.</p>
+<p>In type theory, every object has a type, much like types in programming
+languages. The judgment $a : A$ states that the object $a$ has type $A$. When
+treated as a foundation for mathematics, we interpret types $A$ as
+<em>propositions</em> and terms $a$ as <em>proofs</em>. We say a type is
+<em>inhabited</em> if there exists a term of that type, and this is equivalent
+to the statement that the corresponding proposition is true.</p>
+<p>What is surprisingly central (and difficult) in type theory is the notion of
+equality. We may introduce a judgment $x =_A y$ stating that $x$ and $y$ are
+equal elements of type $A$. This allows us to axiomatize rules such as
+reflexivity to make this an equivalence relation. However, this judgment is not
+available at the term level. In other words, our proofs may not access
+information about the equality of terms.</p>
+<p>Alternatively, we may introduce a new type to represent equality. For every two
+terms $x$ and $y$ of type $A$, there is a type $x=_Ay$ which is inhabited if and
+only if $x$ and $y$ are equal. We also introduce for each term $x$ of type $A$ a
+term $\texttt{refl}_A(x)$ such that $\texttt{refl}_A(x) : x =_A x$. This gives
+us the expected fact that every term equals itself.</p>
+<p>Note that there&rsquo;s something strange here. We&rsquo;ve assigned a tangible form to a
+proof of equality. There is nothing stopping us from now constructing some type
+$p =_{(x =_A y)} q$ asking whether two equality proofs are equal. This can
+continue upwards indefinitely. Homotopy type theory gives meaning to such
+questions by treating equality topologically.</p>
+<h1 id="interlude-groupoids">Interlude: Groupoids</h1>
+<p>Equality types are an example of a more general algebraic structure called a
+<em>groupoid</em>. Simply put, a groupoid is a category in which all morphisms
+are isomorphisms.</p>
+<p><strong>Example.</strong> A groupoid with only one object is a group. The morphisms are group
+elements. The isomorphism requirement guarantees that all elements are
+invertible, and the other group axioms are satisfied by the axioms of a
+category.</p>
+<p><strong>Example.</strong> Consider the category whose objects are terms of a type $A$. There
+is a morphism between any two objects $x$ and $y$ if and only if they are equal;
+that is, the type $x =_A y$ is inhabited. Identity morphisms come from
+reflexivity, composition comes from transitivity, and the isomorphism
+requirement is satisfied by symmetry. This forms a groupoid.</p>
+<p>We see that groupoids form a natural model for equality because their axioms
+encode an equivalence relation. However, this model does not account for the
+strange recursive structure that we observed with equality types. This will
+require some more machinery.</p>
+<p><strong>Definition.</strong> An $n$-<em>category</em> is a generalization of a category adding
+<em>higher morphisms</em>. Morphisms in the typical sense are known as 1-morphisms, and
+for all integers $1 &lt; k \leq n$ we define $k$-morphisms between
+$(k-1)$-morphisms. These higher morphisms should obey the same composition and
+identity laws that we see in ordinary categories. It is surprisingly difficult
+to state these laws rigorously due to&mdash;once again&mdash;the complicated notion of
+equality \cite{highercat}.</p>
+<p>A category with no upper bound on the dimension of its morphisms is called an
+$\infty$-<em>category</em>.</p>
+<p><strong>Example.</strong> We can think of $\textsf{Cat}$ as a 2-category. Its objects
+(0-morphisms) are categories, 1-morphisms are functors, and 2-morphisms are
+natural transformations.</p>
+<p><strong>Definition.</strong> An $\infty$-<em>groupoid</em> is an $\infty$-category whose
+$k$-morphisms are isomorphisms for all $k$.</p>
+<p>
+
+
+
+
+
+
+  
+
+
+<figure>
+  <a href="/posts/2026-12-18-hott/groupoid.png">
+    <img
+      sizes="100vw"
+      srcset="/posts/2026-12-18-hott/groupoid_hu_8439a5e670538639.png 480w, /posts/2026-12-18-hott/groupoid_hu_3c45026fcadb1410.png 768w, /posts/2026-12-18-hott/groupoid_hu_4537824124494217.png 1024w"
+      src="/posts/2026-12-18-hott/groupoid.png"
+      width="876"
+      height="520"
+      alt="Groupoid"
+      >
+  </a>
+  
+    <figcaption>Depiction of a 3-groupoid</figcaption>
+  
+</figure>
+</p>
+<p>This definition is a jargon-heavy way to express a simple concept. The reader is
+referred instead to the image (which I can&rsquo;t manage to resize, sorry). The
+depiction stops at 3-morphisms due to technical limitations, but an
+$\infty$-groupoid would continue indefinitely.</p>
+<p>With this definition, we have finally managed to express an object that will
+serve as a good model for our equality types. Each type has the structure of an
+$\infty$-groupoid by letting terms be objects and all equality proofs be higher
+morphisms.</p>
+<p>We have seemingly only defined more complicated words for the structure that we
+already observed. What is helpful about this is that $\infty$-groupoids can be
+understood through the lens of algebraic topology.</p>
+<h1 id="interlude-homotopy">Interlude: Homotopy</h1>
+<p>Recall that a <em>path</em> from $x$ to $y$ in a topological space $X$ is
+defined as a continuous function $p : [0,1] \rightarrow X$ such that $p(0) = x$
+and $p(1) = y$. A <em>homotopy</em> between paths $p$ and $q$ is a continuous
+map $H : [0,1] \times [0,1] \rightarrow X$ such that $H(s, 0) = p(s)$ and
+$H(s, 1) = q(s)$.</p>
+<p>Note that it still makes sense to define a continuous mapping between
+homotopies. Given two homotopies $H_1$ and $H_2$ between the same paths, we
+might define some continuous function $G : [0,1] \times [0,1] \times [0,1]
+\rightarrow X$ such that $G(s,t,0) = H_1(s,t)$ and $G(s,t,1) = H_1(s,t)$. It is
+difficult to find a geometric intuition for $G$, but its existence proves the
+same thing: $H_1$ and $H_2$ are in some sense equivalent.</p>
+<p>In general, we define a $k$-dimensional path as a map
+</p>
+\[
+    H : [0,1]^k \rightarrow X
+\]<p>
+whose endpoints equal some $(k-1)$-dimensional paths.</p>
+<p>In this way, a 0-dimensional path is a single point, a 1-dimensional path is a
+path in the sense we have seen in this course, and a 2-dimensional path is a
+homotopy.</p>
+<p>This should look familiar. Topological spaces can be thought of as
+$\infty$-groupoids whose $k$-morphisms are exactly the $k$-paths.</p>
+<p>We can also generalize the fundamental group this same way. If $\pi_1(X,x_0)$ is
+the group of equivalence classes of 1-loops at $x_0$, then $\pi_2(X,x_0)$ should
+be the group of equivalence classes of 2-loops at $x_0$. In this case, to be
+based at $x_0$ means that for each loop $\alpha : [0,1]^2 \rightarrow X$, we
+have $\alpha(0,0)=\alpha(1,1)=x_0$. In general, we say $\pi_n(X,x_0)$ is the
+group of equivalence classes of $n$-loops at $x_0$. These are called
+<em>homotopy groups</em>.</p>
+<h1 id="putting-it-together">Putting it together</h1>
+<p>Now, with homotopy, we have a concrete model for our types. In homotopy type
+theory, we interpret types as spaces. The judgment $a : A$ conveys that $a$ is a
+<em>point</em> in the <em>space</em> $A$. Equality types are inhabited by
+<em>paths</em> of various dimensions in our space. Just as in standard type
+theory, the type $x =_A x$ is always inhabited by the constant path at $x$.
+Inverting paths gives us symmetry and composing paths gives transitivity.</p>
+<p>Note that we are not actually defining a topology on our types. We are only
+using ideas from homotopy theory to model their behavior. The idea is that we
+want our types to behave like an $\infty$-groupoid, which they do if we treat
+equalities as paths.</p>
+<p>There is a close connection between homotopy groups and identity types. For a
+type $A$ and term $a$, we say that $\pi_1(A,a)$ is the type $a =_A a$.
+Similarly, $\pi_2(A,a)$ is $\texttt{refl}_A(a) =_{(a =_A a)}
+\texttt{refl}_A(a)$, and so on.<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>We can recover some familiar notions from homotopy. First, given any two types,
+we can consider functions $f : A \rightarrow B$. Note that we only ever consider
+continuous functions, even when it is not stated.<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p><strong>Definition.</strong> Two functions $f,g : A \rightarrow B$ are <em>homotopic</em> if, &ldquo;for
+every point $x : A$ there is a path $f(x) =_B g(x)$, which varies continuously
+with $x$&rdquo; (definition directly from \cite{pp}). We write $f \sim g$.</p>
+<p>This definition is morally the same as the standard construction of a map $F : A
+\times [0,1] \rightarrow B$ but avoids the confusion of topologically
+understanding the space $A \times [0,1]$ without a topology on $A$. The
+requirement that the path vary continuously with $x$ replaces the inclusion of
+the unit interval.</p>
+<p>We can also translate the notion of homotopy equivalence:</p>
+<p><strong>Definition.</strong> A function $f : A \rightarrow B$ is an <em>equivalence</em> if there
+exists $g : B \rightarrow A$ such that
+</p>
+\[
+    f \circ g \sim \mathsf{id}_B \qquad\text{and}\qquad g \circ f \sim
+    \mathsf{id}_A.
+\]<p>
+We say that $f : A \simeq B$.<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
+<h1 id="univalence">Univalence</h1>
+<p>At this point, the cynical reader may take issue with our construction. Because
+we are not actually defining a topology on our types, the only way to construct
+paths is through the constant path. No identity type $x =_A y$ can have multiple
+elements, making our homotopic lens relatively useless.</p>
+<p>The solution to this is known as the Univalence Axiom. For a digestible,
+non-topological treatment of univalence, the reader is referred to \cite{uni}.</p>
+<p>First, for any two types $A$ and $B$, we can define a <em>universe</em> type~
+$\mathcal{U}$ which contains them. This allows us to consider the type $A
+=_\mathcal{U} B$.<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup></p>
+<p>As it stands, this type is only inhabited if it is the constant path. However,
+we often have types that &ldquo;should&rdquo; be the same. For example, for any three
+types $A,B,C$, we may wish that
+</p>
+\[
+    (A \times B) \times C =_\mathcal{U} A \times (B \times C),
+\]<p>
+and in fact it would not be hard to define an equivalence between the two types.
+In our current theory, equality does not hold because they are not literally the
+same type: elements of the first look like $((a,b),c)$ while elements of the
+second look like $(a,(b,c))$. However, it would be convenient if we could treat
+these types as the same.</p>
+<p>It is not hard to believe that there is a function
+</p>
+\[
+    \mathsf{idtoeqv} : (A =_\mathcal{U} B) \rightarrow (A \simeq B).
+\]<p>
+That is, if two types are equal then there is an equivalence between them. What
+we want is a function in the other direction. This is what the Univalence Axiom
+provides.</p>
+<p><strong>Axiom.</strong> For any $A,B : \mathcal{U}$, the function $\mathsf{idtoeqv}$ is an
+equivalence. Therefore,
+</p>
+\[
+    (A =_\mathcal{U} B) \simeq (A \simeq B).
+\]<p>This allows us to construct equalities out of equivalences. It is consistent
+with our homotopic lens; it essentially states that homotopy equivalences are
+paths in higher spaces.</p>
+<p>We now have a richer homotopic structure where identity types may have multiple
+unequal elements.</p>
+<p><strong>Lemma.</strong> Assuming univalence, there exist nontrivial identity types.</p>
+<p><em>Proof.</em>
+As a simple example, consider the type $\mathsf{Bool} :=
+\{\mathsf{true},\mathsf{false}\}$ as an element of $\mathcal{U}$ (sweeping some
+details under the rug). We show that there are two unique inhabitants of
+$\mathsf{Bool} =_\mathcal{U} \mathsf{Bool}$. One, of course, is the constant
+path $\mathsf{id}_\mathsf{Bool}$.</p>
+<p>The other is negation. The function $\mathsf{not} : \mathsf{Bool} \rightarrow
+\mathsf{Bool}$ is an equivalence because it inverts itself. For every $x :
+\mathsf{Bool}$, the constant path inhabits $\mathsf{not}(\mathsf{not}(x))
+=_\mathsf{Bool} \mathsf{id}_\mathsf{Bool}(x)$. Therefore, $\mathsf{not} :
+\mathsf{Bool} \simeq \mathsf{Bool}$. Using univalence, we can obtain an equality
+$p : \mathsf{Bool} =_\mathcal{U} \mathsf{Bool}$.</p>
+<p>Now, we wish to show that $p$ does not equal $\mathsf{id}_\mathsf{Bool}$; that
+is,  $p =_{(\mathsf{Bool} =_\mathcal{U} \mathsf{Bool})}
+\mathsf{id}_\mathsf{Bool}$ is uninhabited. The details of the proof involve some
+additional machinery (for the full proof see \cite{pp}, Section 9.4.7), but
+intuitively this should be clear. If there were such a path, then there would
+have to be a path $p(\mathsf{true}) =_\mathsf{Bool}
+\mathsf{id}_\mathsf{Bool}(\mathsf{true})$ which is a contradiction! Any good
+definition of $\mathsf{Bool}$ would not include a path $\mathsf{true}
+=_\mathsf{Bool} \mathsf{false}$.</p>
+<h1>$\pi_1(\mathbb{S}^1)$</h1>
+<p>One natural thing to do with homotopy type theory is homotopy theory. We proved
+in class that $\pi_1(\mathbb{S}^1) \cong \mathbb{Z}$. We will show a new proof
+here. This one is not necessarily more straightforward, but the techniques we
+use can be easily generalized to more complicated spaces and higher homotopy
+groups.</p>
+<p>Here, we give only a proof outline. For a full discussion of this proof, see
+\cite{funs}.</p>
+<p>First, we need to define $\mathbb{S}^1$ in our type theory.<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup> We define
+$\mathbb{S}^1 : \mathcal{U}$ as the type freely generated by a point
+$\mathsf{base} : \mathbb{S}^1$ and a path $\mathsf{loop} : \mathsf{base}
+=_\mathcal{U} \mathsf{base}$. It is up to the reader to decide whether this
+matches the familiar $\mathbb{S}^1$.</p>
+<p>
+
+
+
+
+
+
+  
+
+
+<figure>
+  <a href="/posts/2026-12-18-hott/s1.png">
+    <img
+      sizes="100vw"
+      srcset="/posts/2026-12-18-hott/s1_hu_e45ef50dbde3a771.png 480w, /posts/2026-12-18-hott/s1_hu_7861cd20c4d49b69.png 768w, /posts/2026-12-18-hott/s1_hu_3c4305f731d84ac7.png 1024w"
+      src="/posts/2026-12-18-hott/s1.png"
+      width="619"
+      height="331"
+      alt="Circle"
+      >
+  </a>
+  
+    <figcaption>Depiction of $\mathbb{S}^1$ (from Mimram)</figcaption>
+  
+</figure>
+</p>
+<p>Now, we wish to construct an equivalence between loops $\mathsf{base}
+=_\mathcal{U} \mathsf{base}$ and $\mathbb{Z}$. It turns out, this equivalence
+can&rsquo;t be proven directly. We need to generalize over one of the endpoints of our
+loop. Then, the other side of our equivalence will be the type theoretical
+analog of $\mathbb{R}$, the target of our winding map $\omega$.</p>
+<p>
+
+
+
+
+
+
+  
+
+
+<figure>
+  <a href="/posts/2026-12-18-hott/wind.png">
+    <img
+      sizes="100vw"
+      srcset="/posts/2026-12-18-hott/wind_hu_ba8f03ea09b6fe47.png 480w, /posts/2026-12-18-hott/wind_hu_d471838bb8468235.png 768w, /posts/2026-12-18-hott/wind_hu_aa62b65ab9422e63.png 1024w"
+      src="/posts/2026-12-18-hott/wind.png"
+      width="382"
+      height="310"
+      alt="Winding map"
+      >
+  </a>
+  
+    <figcaption>We can think of the winding map as loops above
+$\mathbb{S}^1$ (image from HoTT book)</figcaption>
+  
+</figure>
+</p>
+<p>We will define this target as a function $\mathsf{code} : \mathbb{S}^1
+\rightarrow \mathcal{U}$. We can fully define $\mathsf{code}$ by specifying its
+behavior on $\mathsf{base}$ and $\mathsf{loop}$. When it acts on
+$\mathsf{loop}$, this is like the induced homomorphism
+$\mathsf{code}_*$.<sup id="fnref:6"><a href="#fn:6" class="footnote-ref" role="doc-noteref">6</a></sup></p>
+<p>We want $\mathsf{code}(\mathsf{base}) := \mathbb{Z}$ (imagine driving a line
+through $\mathsf{base}$ in the image). To define a target for the map on
+$\mathsf{loop}$, we need a nontrivial loop on $\mathbb{Z}$. We can use the
+successor function $(\cdot + 1) : \mathbb{Z} \rightarrow \mathbb{Z}$, which is
+not difficult to prove an equivalence. This is where we need to use univalence
+to obtain an induced path, which we will call $\mathsf{succ} : \mathbb{Z}
+=_\mathcal{U} \mathbb{Z}$. This path does exactly what we want when increasing
+the number of loops around the circle. We say that
+$\mathsf{code}_*(\mathsf{loop}) := \mathsf{succ}$.</p>
+<p>The rest of the proof involves defining functions $\mathsf{base} =_\mathcal{U} x
+\rightarrow \mathsf{code}(x)$ and $\mathsf{code}(x) \rightarrow \mathsf{base}
+=_\mathcal{U} x$, continuous with $x$. This is not trivial but does not use any
+interesting machinery, so it is omitted here. The end result is an equivalence
+$\mathsf{base} =_\mathcal{U} x \simeq \mathsf{code}(x)$, so in particular when
+$x=\mathsf{base}$, we have $\pi_1(\mathbb{S}, \mathsf{base}) \simeq \mathbb{Z}$.
+This is the result we want.</p>
+<h1 id="references">References</h1>
+<ul>
+<li>
+<p>Daniel Grayson. “An introduction to univalent foundations for mathematicians”.
+In: Bulletin of the American Mathematical Society 55.4 (Mar. 2018), pp.
+427–450. URL: <a href="http://dx.doi.org/10.1090/bull/1616">http://dx.doi.org/10.1090/bull/1616</a>.</p>
+</li>
+<li>
+<p>Rune Haugseng. <em>Higher categories</em>. 2024. arXiv: 2401.14311 [math.CT]. URL:
+https: //arxiv.org/abs/2401.14311.</p>
+</li>
+<li>
+<p>Daniel R. Licata and Michael Shulman. “Calculating the Fundamental Group of
+the Circle in Homotopy Type Theory”. In: 2013 28th Annual ACM/IEEE Symposium
+on Logic in Computer Science. 2013, pp. 223–232. DOI: 10.1109/LICS.2013.28.</p>
+</li>
+<li>
+<p>Samuel Mimram. <em>Program = Proof</em>. 2020.</p>
+</li>
+<li>
+<p>The Univalent Foundations Program. <em>Homotopy Type Theory: Univalent
+Foundations of Mathematics</em>. Institute for Advanced Study:
+<a href="https://homotopytypetheory.org/book">https://homotopytypetheory.org/book</a>, 2013.</p>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>This is a slight oversimplification. Each of these types has higher paths
+that we want to ignore. We do this by forcing them all to be equivalent,
+which is known as <em>truncation</em>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">⮠</a></p>
+</li>
+<li id="fn:2">
+<p>For the sake of transparency, I am not sure how to define a continuous
+function in the absence of open sets.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">⮠</a></p>
+</li>
+<li id="fn:3">
+<p>This is also a slight oversimplification. This definition allows there to
+be multiple unequal inhabitants of the type $A \simeq B$. In practice, type
+theorists use any one of a number of alternative definitions ensuring a
+unique (up to homotopy) equivalence.&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">⮠</a></p>
+</li>
+<li id="fn:4">
+<p>We say <em>a</em> universe and not <em>the</em> universe to avoid Russel&rsquo;s
+paradox, discussed above. It would be inconsistent to allow $\mathcal{U} :
+    \mathcal{U}$, but we can always define a higher universe, so that for
+example $\mathcal{U}_n : \mathcal{U}_{n+1}$. We will later see that the
+Univalence Axiom is technically a statement about a specific universe, but
+it is standard to require it of all universes.&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">⮠</a></p>
+</li>
+<li id="fn:5">
+<p>We also need to define $\mathbb{Z}$ but its construction is unsurprising
+and irrelevant.&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">⮠</a></p>
+</li>
+<li id="fn:6">
+<p>Not quite. In the literature, this is often written
+$\mathsf{ap}_\mathsf{code}$ for &ldquo;action on paths.&rdquo; This &ldquo;induced&rdquo; map is
+only defined in the case of the constant path, in which case it is trivial.
+Without univalence, this is the only possible path so the map is fully
+defined.  When adding univalence as an axiom, we must verify that assuming
+the existence of such a map does not cause any inconsistencies.&#160;<a href="#fnref:6" class="footnote-backref" role="doc-backlink">⮠</a></p>
+</li>
+</ol>
+</div>
+
+			</div>
+		</article>
+	</main>
+<aside>
+	<div>
+		<div>
+			<h3>LATEST POSTS</h3>
+		</div>
+		<div>
+			<ul>
+				
+				<li><a href="/posts/2026-12-18-hott/">Homotopy Type Theory</a></li>
+				
+				<li><a href="/posts/2026-04-25-adjoint/">Products, Exponentials, and Adjoint Functors</a></li>
+				
+				<li><a href="/posts/2026-04-08-equality/">Equality in Type Theory</a></li>
+				
+				<li><a href="/posts/2026-03-08-cbpv/">Why is it called Call-By-Push-Value?</a></li>
+				
+				<li><a href="/posts/2025-07-26-semantics/">Semantics</a></li>
+				
+			</ul>
+		</div>
+	</div>
+</aside>
+
+
+	<footer>
+	<p>&copy; 2026 <a href="http://localhost:1313/"><b>Elliot&#39;s Blog</b></a>.
+	<a href="https://github.com/ebobrow"><b>Github</b></a>.
+	</p>
+</footer>
+
+</body>
+</html>

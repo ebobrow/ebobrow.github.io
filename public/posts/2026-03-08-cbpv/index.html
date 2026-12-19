@@ -9,7 +9,7 @@
 	
 	
 	<link rel="stylesheet" href="/css/style.css">
-	<link rel="stylesheet" href="/css/custom.css?rnd=1777759614">
+	<link rel="stylesheet" href="/css/custom.css?rnd=1797698437">
 	
     <script>
     MathJax = {
@@ -189,8 +189,8 @@ also two classes of types:
 </p>
 $$
 \begin{align*}
-&\text{value types } &A &:= U\underline{B} \mid \sum_{i \in I} A_i \mid 1 \mid A \times A \\
-&\text{computation types } &\underline{B} &:= F A \mid \prod_{i \in I} \underline{B}_i \mid A \rightarrow \underline{B}
+&amp;\text{value types } &amp;A &amp;:= U\underline{B} \mid \sum_{i \in I} A_i \mid 1 \mid A \times A \\
+&amp;\text{computation types } &amp;\underline{B} &amp;:= F A \mid \prod_{i \in I} \underline{B}_i \mid A \rightarrow \underline{B}
 \end{align*}
 $$<p>
 A value of type $U\underline{B}$ is a &ldquo;thunk:&rdquo; a suspended computation of type
@@ -221,16 +221,16 @@ argument onto the stack:
 </p>
 $$
 \begin{align*}
-&V'M \qquad &K \\
-\rightsquigarrow \, &M &V :: K
+&amp;V'M \qquad &amp;K \\
+\rightsquigarrow \, &amp;M &amp;V :: K
 \end{align*}
 $$<p>
 The second rule sees a function definition and pops its argument off the stack:
 </p>
 $$
 \begin{align*}
-&\lambda x. M \qquad &V :: K \\
-\rightsquigarrow \, &M[V/x] &K
+&amp;\lambda x. M \qquad &amp;V :: K \\
+\rightsquigarrow \, &amp;M[V/x] &amp;K
 \end{align*}
 $$<p>
 Now, we see that we can read $'$ as &ldquo;push onto the stack&rdquo; and $\lambda$ as &ldquo;pop
@@ -267,6 +267,8 @@ nice way to think of things, and I cannot take credit for it myself.&#160;<a hre
 		<div>
 			<ul>
 				
+				<li><a href="/posts/2026-12-18-hott/">Homotopy Type Theory</a></li>
+				
 				<li><a href="/posts/2026-04-25-adjoint/">Products, Exponentials, and Adjoint Functors</a></li>
 				
 				<li><a href="/posts/2026-04-08-equality/">Equality in Type Theory</a></li>
@@ -274,8 +276,6 @@ nice way to think of things, and I cannot take credit for it myself.&#160;<a hre
 				<li><a href="/posts/2026-03-08-cbpv/">Why is it called Call-By-Push-Value?</a></li>
 				
 				<li><a href="/posts/2025-07-26-semantics/">Semantics</a></li>
-				
-				<li><a href="/posts/type-theory/">What even is type theory?</a></li>
 				
 			</ul>
 		</div>
