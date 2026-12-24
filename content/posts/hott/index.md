@@ -14,7 +14,7 @@ summary: An introduction to Homotopy Type Theory, adapted from my topology final
 # Type Theory
 
 Type theory was developed as an alternative to set theory to form a foundation
-for mathematics. Set theory is vulnerable to paradoxes such as Russel's paradox,
+for mathematics. Set theory is vulnerable to paradoxes such as Russell's paradox,
 which constructs the set of all sets which do not contain themselves. The
 paradox is whether the set contains itself -- either answer is impossible.
 Informally speaking, it can be avoided if the set of sets is a different
@@ -337,7 +337,7 @@ This is the result we want.
     theorists use any one of a number of alternative definitions ensuring a
     unique (up to homotopy) equivalence.
 
-[^4]: We say _a_ universe and not _the_ universe to avoid Russel's
+[^4]: We say _a_ universe and not _the_ universe to avoid Russell's
     paradox, discussed above. It would be inconsistent to allow $\mathcal{U} :
     \mathcal{U}$, but we can always define a higher universe, so that for
     example $\mathcal{U}_n : \mathcal{U}_{n+1}$. We will later see that the
